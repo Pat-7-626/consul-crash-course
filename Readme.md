@@ -1,5 +1,30 @@
 ### Demo project accompanying a [Consul crash course video](https://www.youtube.com/watch?v=s3I1kKKfjtQ) on YouTube
 
+---
+
+Screen Shots
+
+![cluster](screenshots/cluster.png)
+![addon](screenshots/addon.png)
+![instances](screenshots/instances.png)
+![pod_node_svc](screenshots/pod_node_svc.png)
+![onlineboutique](screenshots/onlineboutique.png)
+![services](screenshots/services.png)
+![logs](screenshots/logs.png)
+![services2](screenshots/services2.png)
+![payment](screenshots/payment.png)
+![cluster2](screenshots/cluster2.png)
+![point](screenshots/point.png)
+![install](screenshots/install.png)
+![get_all](screenshots/get_all.png)
+![crd](screenshots/crd.png)
+![svc](screenshots/svc.png)
+![2_service](screenshots/2_service.png)
+![mesh](screenshots/mesh.png)
+![peer](screenshots/peer.png)
+
+---
+
 Terraform commands to execute the script
 
 ```sh
