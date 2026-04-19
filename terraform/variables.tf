@@ -9,11 +9,11 @@ variable public_subnet_cidr_blocks {
 }
 
 variable k8s_version {
-    default = "1.27"
+    default = "1.29"
 }
 
 variable k8s_cluster_name {
-    default = "myapp-eks-cluster"
+    default = "myapp-eks-cluster4"
 }
 
 variable aws_region {

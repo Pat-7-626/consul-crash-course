@@ -19,23 +19,24 @@ module "myapp-vpc" {
     enable_dns_hostnames = true
 
     tags = {
-        "kubernetes.io/cluster/myapp-eks-cluster" = "shared"
+        "kubernetes.io/cluster/myapp-eks-cluster4" = "shared"
     }
 
     public_subnet_tags = {
-        "kubernetes.io/cluster/myapp-eks-cluster" = "shared"
+        "kubernetes.io/cluster/myapp-eks-cluster4" = "shared"
         "kubernetes.io/role/elb" = 1 
     }
 
     private_subnet_tags = {
-        "kubernetes.io/cluster/myapp-eks-cluster" = "shared"
+        "kubernetes.io/cluster/myapp-eks-cluster4" = "shared"
         "kubernetes.io/role/internal-elb" = 1 
     }
 }
 
 module "eks" {
   source  = "terraform-aws-modules/eks/aws"
-  version = "19.16.0"
+  version = "~> 19.21"
+  enable_irsa = true
 
   cluster_name = var.k8s_cluster_name
   cluster_version = var.k8s_version
@@ -61,13 +62,21 @@ module "eks" {
     application = "myapp"
   }
 
+  cluster_addons = {
+    aws-ebs-csi-driver = {
+      most_recent = true
+    }
+  }
+
   eks_managed_node_groups = {
     dev = {
       min_size     = 1
       max_size     = 3
       desired_size = 3
 
-      instance_types = ["t2.small"]
+      instance_types = ["t3.small"]
+
+      ami_type = "AL2_x86_64"
 
       # add permission for ebs storage creation for Consul
       iam_role_additional_policies = {
@@ -78,7 +87,3 @@ module "eks" {
 }
 
 # enable ebs-csi driver add-on for ebs storage creation for Consul
-resource "aws_eks_addon" "ebs" {
-  cluster_name      = module.eks.cluster_name
-  addon_name        = "aws-ebs-csi-driver"
-}

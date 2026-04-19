@@ -11,17 +11,17 @@ spec:
     metadata:
       labels:
         app: emailservice
-      annotations:
-        consul.hashicorp.com/connect-inject: 'true'
+      #annotations:
+      # consul.hashicorp.com/connect-inject: "true"
     spec:
       containers:
-      - name: server
-        image: gcr.io/google-samples/microservices-demo/emailservice:v0.8.0
-        ports:
-        - containerPort: 8080
-        env:
-        - name: PORT
-          value: "8080"
+        - name: server
+          image: gcr.io/google-samples/microservices-demo/emailservice:v0.8.0
+          ports:
+            - containerPort: 8080
+          env:
+            - name: PORT
+              value: "8080"
 ---
 apiVersion: v1
 kind: Service
@@ -32,9 +32,9 @@ spec:
   selector:
     app: emailservice
   ports:
-  - protocol: TCP
-    port: 5000
-    targetPort: 8080
+    - protocol: TCP
+      port: 5000
+      targetPort: 8080
 
 ---
 apiVersion: apps/v1
@@ -51,18 +51,18 @@ spec:
         app: recommendationservice
       annotations:
         # consul.hashicorp.com/connect-inject: 'true'
-        consul.hashicorp.com/connect-service-upstreams: 'productcatalogservice:3550'
+        consul.hashicorp.com/connect-service-upstreams: "productcatalogservice:3550"
     spec:
       containers:
-      - name: server
-        image: gcr.io/google-samples/microservices-demo/recommendationservice:v0.8.0
-        ports:
-        - containerPort: 8080
-        env:
-        - name: PORT
-          value: "8080"
-        - name: PRODUCT_CATALOG_SERVICE_ADDR
-          value: "localhost:3550"
+        - name: server
+          image: gcr.io/google-samples/microservices-demo/recommendationservice:v0.8.0
+          ports:
+            - containerPort: 8080
+          env:
+            - name: PORT
+              value: "8080"
+            - name: PRODUCT_CATALOG_SERVICE_ADDR
+              value: "localhost:3550"
 ---
 apiVersion: v1
 kind: Service
@@ -73,9 +73,9 @@ spec:
   selector:
     app: recommendationservice
   ports:
-  - protocol: TCP
-    port: 8080
-    targetPort: 8080
+    - protocol: TCP
+      port: 8080
+      targetPort: 8080
 
 ---
 apiVersion: apps/v1
@@ -91,16 +91,16 @@ spec:
       labels:
         app: paymentservice
       # annotations:
-        # consul.hashicorp.com/connect-inject: 'true'
+      # consul.hashicorp.com/connect-inject: 'true'
     spec:
       containers:
-      - name: server
-        image: gcr.io/google-samples/microservices-demo/paymentservice:v0.8.0
-        ports:
-        - containerPort: 50051
-        env:
-        - name: PORT
-          value: "50051"
+        - name: server
+          image: gcr.io/google-samples/microservices-demo/paymentservice:v0.8.0
+          ports:
+            - containerPort: 50051
+          env:
+            - name: PORT
+              value: "50051"
 ---
 apiVersion: v1
 kind: Service
@@ -111,9 +111,9 @@ spec:
   selector:
     app: paymentservice
   ports:
-  - protocol: TCP
-    port: 50051
-    targetPort: 50051
+    - protocol: TCP
+      port: 50051
+      targetPort: 50051
 
 ---
 apiVersion: apps/v1
@@ -129,16 +129,16 @@ spec:
       labels:
         app: productcatalogservice
       # annotations:
-        # consul.hashicorp.com/connect-inject: 'true'
+      # consul.hashicorp.com/connect-inject: 'true'
     spec:
       containers:
-      - name: server
-        image: gcr.io/google-samples/microservices-demo/productcatalogservice:v0.8.0
-        ports:
-        - containerPort: 3550
-        env:
-        - name: PORT
-          value: "3550"
+        - name: server
+          image: gcr.io/google-samples/microservices-demo/productcatalogservice:v0.8.0
+          ports:
+            - containerPort: 3550
+          env:
+            - name: PORT
+              value: "3550"
 ---
 apiVersion: v1
 kind: Service
@@ -149,9 +149,9 @@ spec:
   selector:
     app: productcatalogservice
   ports:
-  - protocol: TCP
-    port: 3550
-    targetPort: 3550
+    - protocol: TCP
+      port: 3550
+      targetPort: 3550
 
 ---
 apiVersion: apps/v1
@@ -167,16 +167,16 @@ spec:
       labels:
         app: currencyservice
       # annotations:
-        # consul.hashicorp.com/connect-inject: 'true'
+      # consul.hashicorp.com/connect-inject: 'true'
     spec:
       containers:
-      - name: server
-        image: gcr.io/google-samples/microservices-demo/currencyservice
-        ports:
-        - containerPort: 7000
-        env:
-        - name: PORT
-          value: "7000"
+        - name: server
+          image: gcr.io/google-samples/microservices-demo/currencyservice
+          ports:
+            - containerPort: 7000
+          env:
+            - name: PORT
+              value: "7000"
 ---
 apiVersion: v1
 kind: Service
@@ -187,9 +187,9 @@ spec:
   selector:
     app: currencyservice
   ports:
-  - protocol: TCP
-    port: 7000
-    targetPort: 7000
+    - protocol: TCP
+      port: 7000
+      targetPort: 7000
 
 ---
 apiVersion: apps/v1
@@ -205,16 +205,16 @@ spec:
       labels:
         app: shippingservice
       # annotations:
-        # consul.hashicorp.com/connect-inject: 'true'
+      # consul.hashicorp.com/connect-inject: 'true'
     spec:
       containers:
-      - name: server
-        image: gcr.io/google-samples/microservices-demo/shippingservice:v0.8.0
-        ports:
-        - containerPort: 50052
-        env:
-        - name: PORT
-          value: "50052"
+        - name: server
+          image: gcr.io/google-samples/microservices-demo/shippingservice:v0.8.0
+          ports:
+            - containerPort: 50052
+          env:
+            - name: PORT
+              value: "50052"
 ---
 apiVersion: v1
 kind: Service
@@ -225,9 +225,9 @@ spec:
   selector:
     app: shippingservice
   ports:
-  - protocol: TCP
-    port: 50052
-    targetPort: 50052
+    - protocol: TCP
+      port: 50052
+      targetPort: 50052
 
 ---
 apiVersion: apps/v1
@@ -243,16 +243,16 @@ spec:
       labels:
         app: adservice
       # annotations:
-        # consul.hashicorp.com/connect-inject: 'true'
+      # consul.hashicorp.com/connect-inject: 'true'
     spec:
       containers:
-      - name: server
-        image: gcr.io/google-samples/microservices-demo/adservice:v0.8.0
-        ports:
-        - containerPort: 9555
-        env:
-        - name: PORT
-          value: "9555"
+        - name: server
+          image: gcr.io/google-samples/microservices-demo/adservice:v0.8.0
+          ports:
+            - containerPort: 9555
+          env:
+            - name: PORT
+              value: "9555"
 ---
 apiVersion: v1
 kind: Service
@@ -263,9 +263,9 @@ spec:
   selector:
     app: adservice
   ports:
-  - protocol: TCP
-    port: 9555
-    targetPort: 9555
+    - protocol: TCP
+      port: 9555
+      targetPort: 9555
 
 ---
 apiVersion: apps/v1
@@ -281,16 +281,16 @@ spec:
       labels:
         app: cartservice
       # annotations:
-        # consul.hashicorp.com/connect-inject: 'true'
+      # consul.hashicorp.com/connect-inject: 'true'
     spec:
       containers:
-      - name: server
-        image: gcr.io/google-samples/microservices-demo/cartservice:v0.8.0
-        ports:
-        - containerPort: 7070
-        env:
-        - name: REDIS_ADDR
-          value: "redis-cart:6379"
+        - name: server
+          image: gcr.io/google-samples/microservices-demo/cartservice:v0.8.0
+          ports:
+            - containerPort: 7070
+          env:
+            - name: REDIS_ADDR
+              value: "redis-cart:6379"
 ---
 apiVersion: v1
 kind: Service
@@ -301,9 +301,9 @@ spec:
   selector:
     app: cartservice
   ports:
-  - protocol: TCP
-    port: 7070
-    targetPort: 7070
+    - protocol: TCP
+      port: 7070
+      targetPort: 7070
 
 ---
 apiVersion: apps/v1
@@ -320,28 +320,28 @@ spec:
         app: checkoutservice
       annotations:
         # consul.hashicorp.com/connect-inject: 'true'
-        consul.hashicorp.com/connect-service-upstreams: 'productcatalogservice:3550,shippingservice:50052,paymentservice:50051,emailservice:5000,currencyservice:7000,cartservice:7070'
+        consul.hashicorp.com/connect-service-upstreams: "productcatalogservice:3550,shippingservice:50052,paymentservice:50051,emailservice:5000,currencyservice:7000,cartservice:7070"
     spec:
       containers:
         - name: server
           image: gcr.io/google-samples/microservices-demo/checkoutservice:v0.8.0
           ports:
-          - containerPort: 5050
+            - containerPort: 5050
           env:
-          - name: PORT
-            value: "5050"
-          - name: PRODUCT_CATALOG_SERVICE_ADDR
-            value: "localhost:3550"
-          - name: SHIPPING_SERVICE_ADDR
-            value: "localhost:50052"
-          - name: PAYMENT_SERVICE_ADDR
-            value: "localhost:50051"
-          - name: EMAIL_SERVICE_ADDR
-            value: "localhost:5000"
-          - name: CURRENCY_SERVICE_ADDR
-            value: "localhost:7000"
-          - name: CART_SERVICE_ADDR
-            value: "localhost:7070"
+            - name: PORT
+              value: "5050"
+            - name: PRODUCT_CATALOG_SERVICE_ADDR
+              value: "localhost:3550"
+            - name: SHIPPING_SERVICE_ADDR
+              value: "localhost:50052"
+            - name: PAYMENT_SERVICE_ADDR
+              value: "localhost:50051"
+            - name: EMAIL_SERVICE_ADDR
+              value: "localhost:5000"
+            - name: CURRENCY_SERVICE_ADDR
+              value: "localhost:7000"
+            - name: CART_SERVICE_ADDR
+              value: "localhost:7070"
 ---
 apiVersion: v1
 kind: Service
@@ -352,9 +352,9 @@ spec:
   selector:
     app: checkoutservice
   ports:
-  - protocol: TCP
-    port: 5050
-    targetPort: 5050
+    - protocol: TCP
+      port: 5050
+      targetPort: 5050
 
 ---
 apiVersion: apps/v1
@@ -371,31 +371,31 @@ spec:
         app: frontend
       annotations:
         # consul.hashicorp.com/connect-inject: 'true'
-        consul.hashicorp.com/transparent-proxy: 'false'
-        consul.hashicorp.com/connect-service-upstreams: 'productcatalogservice:3550,shippingservice:50052,currencyservice:7000,cartservice:7070,recommendationservice:8080,checkoutservice:5050,adservice:9555'
+        consul.hashicorp.com/transparent-proxy: "false"
+        consul.hashicorp.com/connect-service-upstreams: "productcatalogservice:3550,shippingservice:50052,currencyservice:7000,cartservice:7070,recommendationservice:8080,checkoutservice:5050,adservice:9555"
     spec:
       containers:
         - name: server
           image: gcr.io/google-samples/microservices-demo/frontend:v0.8.0
           ports:
-          - containerPort: 8080
+            - containerPort: 8080
           env:
-          - name: PORT
-            value: "8080"
-          - name: PRODUCT_CATALOG_SERVICE_ADDR
-            value: "localhost:3550"
-          - name: CURRENCY_SERVICE_ADDR
-            value: "localhost:7000"
-          - name: CART_SERVICE_ADDR
-            value: "localhost:7070"
-          - name: RECOMMENDATION_SERVICE_ADDR
-            value: "localhost:8080"
-          - name: SHIPPING_SERVICE_ADDR
-            value: "localhost:50052"
-          - name: CHECKOUT_SERVICE_ADDR
-            value: "locahost:5050"
-          - name: AD_SERVICE_ADDR
-            value: "localhost:9555"
+            - name: PORT
+              value: "8080"
+            - name: PRODUCT_CATALOG_SERVICE_ADDR
+              value: "localhost:3550"
+            - name: CURRENCY_SERVICE_ADDR
+              value: "localhost:7000"
+            - name: CART_SERVICE_ADDR
+              value: "localhost:7070"
+            - name: RECOMMENDATION_SERVICE_ADDR
+              value: "localhost:8080"
+            - name: SHIPPING_SERVICE_ADDR
+              value: "localhost:50052"
+            - name: CHECKOUT_SERVICE_ADDR
+              value: "localhost:5050"
+            - name: AD_SERVICE_ADDR
+              value: "localhost:9555"
 ---
 apiVersion: v1
 kind: Service
@@ -406,9 +406,9 @@ spec:
   selector:
     app: frontend
   ports:
-  - name: http
-    port: 80
-    targetPort: 8080
+    - name: http
+      port: 80
+      targetPort: 8080
 ---
 apiVersion: apps/v1
 kind: Deployment
@@ -424,16 +424,16 @@ spec:
         app: redis-cart
     spec:
       containers:
-      - name: redis
-        image: redis:alpine
-        ports:
-        - containerPort: 6379
-        volumeMounts:
-        - mountPath: /data
-          name: redis-data
+        - name: redis
+          image: redis:alpine
+          ports:
+            - containerPort: 6379
+          volumeMounts:
+            - mountPath: /data
+              name: redis-data
       volumes:
-      - name: redis-data
-        emptyDir: {}
+        - name: redis-data
+          emptyDir: {}
 ---
 apiVersion: v1
 kind: Service
@@ -444,7 +444,6 @@ spec:
   selector:
     app: redis-cart
   ports:
-  - name: redis
-    port: 6379
-    targetPort: 6379
-
+    - name: redis
+      port: 6379
+      targetPort: 6379
